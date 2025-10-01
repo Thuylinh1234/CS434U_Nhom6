@@ -1,0 +1,45 @@
+﻿@model Nha_Tro.Models.BaiDang
+
+@{
+    ViewBag.Title = "Sửa bài đăng";
+    Layout = "~/Views/Shared/_LayoutChuNha.cshtml"; // Nếu bạn có layout cho chủ nhà
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary"><i class="bi bi-pencil-square"></i> Sửa Bài Đăng</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.IDBaiDang)
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.TieuDe, new { @class = "form-label fw-semibold" })
+            @Html.TextBoxFor(m => m.TieuDe, new { @class = "form-control", placeholder = "Nhập tiêu đề bài đăng" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.NoiDung, new { @class = "form-label fw-semibold" })
+            @Html.TextAreaFor(m => m.NoiDung, new { @class = "form-control", rows = 6, placeholder = "Nhập nội dung chi tiết" })
+        </div>
+
+        <div class="mb-3">
+            @Html.Label("Phòng trọ", new { @class = "form-label fw-semibold" })
+            @Html.DropDownListFor(m => m.IDPhongTro, (SelectList)ViewBag.PhongTroList, "Chọn phòng trọ", new { @class = "form-select" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.TrangThai, new { @class = "form-label fw-semibold" })
+            @Html.TextBoxFor(m => m.TrangThai, new { @class = "form-control", placeholder = "VD: Đang hiển thị / Ẩn" })
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-save"></i> Lưu thay đổi
+            </button>
+            <a href="@Url.Action("QuanLyBaiDang", "ChuNha")" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Quay lại
+            </a>
+        </div>
+    }
+</div>

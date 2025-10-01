@@ -1,0 +1,75 @@
+﻿@{
+    ViewBag.Title = "Trang Chủ Quản Trị Viên";
+    Layout = "~/Views/Shared/_LayoutQuanTriVien.cshtml";
+}
+<style>
+    .card {
+        height: 100%;
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        padding: 25px;
+    }
+
+    .card-title {
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .card-text {
+        flex-grow: 1;
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .card .btn {
+        margin-top: auto;
+    }
+
+    .fa-2x {
+        font-size: 2.5rem;
+    }
+</style>
+
+<div class="text-center">
+    <h2 class="mt-4 mb-3 text-primary">
+        <i class="fa-solid fa-user-shield"></i> Chào mừng Quản trị viên!
+    </h2>
+    <p class="lead mb-4">Chọn một chức năng bên dưới để quản lý hệ thống.</p>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <i class="fa-solid fa-users-gear fa-2x text-success mb-2"></i>
+                <h5 class="card-title">Quản lý Tài khoản</h5>
+                <p class="card-text">Xem, vô hiệu hóa hoặc cập nhật loại tài khoản thành viên.</p>
+                <a href="@Url.Action("QuanLyTaiKhoan", "QuanTriVien")" class="btn btn-info">Quản lý tài khoản</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <i class="fa-solid fa-newspaper fa-2x text-primary mb-2"></i>
+                <h5 class="card-title">Quản lý Nội dung</h5>
+                <p class="card-text">Phê duyệt, ẩn hoặc xoá bài đăng trong hệ thống.</p>
+                <a href="@Url.Action("QuanLyNoiDung", "QuanTriVien")" class="btn btn-info">Quản lý nội dung</a>
+            </div>
+        </div>
+    </div>
+</div>

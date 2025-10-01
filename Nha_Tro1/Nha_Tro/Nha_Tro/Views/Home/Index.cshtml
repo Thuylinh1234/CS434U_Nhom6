@@ -1,0 +1,184 @@
+﻿@model List<Nha_Tro.Models.PhongTro>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Trang Chủ";
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #f4f4f4;
+    }
+
+    .sidebar {
+        width: 220px;
+        background-color: #6c5f4d;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        padding-top: 70px;
+        font-weight: bold;
+    }
+
+        .sidebar a {
+            display: block;
+            padding: 15px 25px;
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 1px solid #8d7f6c;
+            transition: background-color 0.3s ease;
+        }
+
+            .sidebar a:hover {
+                background-color: #5c5143;
+            }
+
+    .content {
+        margin-left: 220px;
+        padding: 30px;
+        background-color: #faf8f5;
+        min-height: 100vh;
+    }
+
+    .header-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #ded1c2;
+        padding: 12px 24px;
+        font-weight: bold;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+        .header-bar i {
+            font-size: 18px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+    .top-banner {
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+        color: #3e332c;
+        margin-bottom: 30px;
+    }
+
+    .room-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+    }
+
+    .room-card {
+        width: 280px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        overflow: hidden;
+        transition: transform 0.2s ease;
+    }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .room-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .room-card div {
+            padding: 12px 16px;
+        }
+
+        .room-card strong {
+            font-size: 16px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .room-card .price {
+            color: #d35400;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .room-card a {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 8px 16px;
+            background-color: #6c5f4d;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+            .room-card a:hover {
+                background-color: #5c5143;
+            }
+    .sidebar .submenu {
+        background-color: #7b6a58;
+        font-weight: normal;
+    }
+
+        .sidebar .submenu a {
+            padding-left: 40px;
+            font-size: 14px;
+        }
+</style>
+
+<div class="sidebar">
+    <a href="#">🏠 TRANG CHỦ</a>
+    <a href="/DatPhong/ChonPhong">📝 ĐẶT PHÒNG</a>
+    <a href="/PhongTro/TimPhong">🔍TÌM PHÒNG</a>
+    <a href="/PhongTro">📋 DANH SÁCH PHÒNG</a>
+    <a href="/TaiKhoan/TaiKhoanCaNhan">Thông tin cá nhân</a>
+    <div class="submenu">
+        <a href="/TaiKhoan/DoiMatKhau">🔐 ĐỔI MẬT KHẨU</a>
+    </div>
+    <a href="/GioHang">🛒 GIỎ HÀNG</a>
+
+</div>
+
+<div class="content">
+    <div class="header-bar">
+        <div>TRANG CHỦ</div>
+        <div>
+            <i class="fas fa-bell"></i>
+            <i class="fas fa-user-circle"></i>
+        </div>
+    </div>
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show text-center" role="alert">
+            <strong>@TempData["Success"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="top-banner">
+        TÌM PHÒNG TRỌ NHANH CHÓNG – TIỆN LỢI – PHÙ HỢP NHU CẦU!
+    </div>
+
+    <div class="room-list">
+        @foreach (var item in Model)
+        {
+            <div class="room-card">
+                <img src="@Url.Content(item.AnhDaiDien ?? "~/images/no-image.png")" alt="Ảnh phòng" />
+                <div>
+                    <strong>@item.TenNhaTro</strong>
+                    <p><strong>Tên phòng:</strong> @item.SoPhong</p>
+                    <div class="price">@item.Gia.ToString("N0") ₫ / THÁNG</div>
+                    <a href="/PhongTro/Details/@item.IdPhongTro">XEM PHÒNG</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

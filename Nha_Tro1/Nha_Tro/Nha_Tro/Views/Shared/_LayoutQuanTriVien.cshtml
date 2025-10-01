@@ -1,0 +1,115 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title - Quản Lý Quản Trị Viên</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: #4a3f35;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 70px;
+            font-weight: bold;
+        }
+
+            .sidebar a {
+                display: block;
+                padding: 15px 25px;
+                color: #fff;
+                text-decoration: none;
+                border-bottom: 1px solid #7b6e5f;
+            }
+
+                .sidebar a:hover {
+                    background-color: #3c332b;
+                }
+
+        .top-bar {
+            background-color: #6a5b4d;
+            padding: 10px 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 220px;
+            right: 0;
+            height: 60px;
+            z-index: 1000;
+        }
+
+        .content {
+            margin-left: 220px;
+            margin-top: 70px;
+            padding: 30px;
+        }
+
+        .sidebar .submenu {
+            background-color: #5c4e40;
+            font-weight: normal;
+        }
+
+            .sidebar .submenu a {
+                padding-left: 40px;
+                font-size: 14px;
+            }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <a href="@Url.Action("QuanLyTaiKhoan", "QuanTriVien")">👥 QUẢN LÝ TÀI KHOẢN</a>
+        <a href="@Url.Action("QuanLyNoiDung", "QuanTriVien")">📝 QUẢN LÝ NỘI DUNG</a>
+        <a href="/TaiKhoan/TaiKhoanCaNhan">👤 TÀI KHOẢN</a>
+        <div class="submenu">
+            <a href="/TaiKhoan/DoiMatKhau">🔐 ĐỔI MẬT KHẨU</a>
+        </div>
+    </div>
+
+    <div class="top-bar">
+        <div>QUẢN TRỊ VIÊN - TRANG ĐIỀU HÀNH</div>
+        <div>
+            @if (Session["User"] != null)
+            {
+                <form action="/TaiKhoan/Logout" method="post" style="display:inline;">
+                    <span>Xin chào, @Session["User"]</span> |
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Đăng xuất</button>
+                </form>
+            }
+            else
+            {
+                <a class="btn btn-sm btn-outline-light" href="/TaiKhoan/Login">Đăng nhập</a>
+            }
+        </div>
+    </div>
+
+    <div class="content">
+        @RenderBody()
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

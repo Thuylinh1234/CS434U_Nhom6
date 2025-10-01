@@ -1,0 +1,46 @@
+﻿@model Nha_Tro.Models.ViewModels.TaiKhoanChiTietVM
+
+@{
+    ViewBag.Title = "Chi tiết tài khoản";
+}
+
+<h2>Thông tin tài khoản</h2>
+<table class="table table-bordered">
+    <tr><th>Username</th><td>@Model.TaiKhoan.Username</td></tr>
+    <tr><th>Loại tài khoản</th><td>@Model.TaiKhoan.LoaiTaiKhoan</td></tr>
+    <tr><th>Trạng thái</th><td>@Model.TaiKhoan.TrangThai</td></tr>
+</table>
+
+@if (Model.NguoiDung != null)
+{
+    <h2>Thông tin người dùng</h2>
+    <table class="table table-bordered">
+        <tr><th>Họ tên</th><td>@Model.NguoiDung.HoTen</td></tr>
+        <tr><th>Giới tính</th><td>@Model.NguoiDung.GioiTinh</td></tr>
+        <tr><th>SĐT</th><td>@Model.NguoiDung.SDT</td></tr>
+        <tr><th>CCCD</th><td>@Model.NguoiDung.CCCD</td></tr>
+        <tr><th>Địa chỉ</th><td>@Model.NguoiDung.DiaChi</td></tr>
+        <tr><th>Ngày sinh</th><td>@Model.NguoiDung.NgaySinh?.ToString("dd/MM/yyyy")</td></tr>
+        <tr>
+            <th>Ảnh đại diện</th>
+            <td>
+                @if (!string.IsNullOrEmpty(Model.NguoiDung.AnhDaiDien))
+                {
+                    <img src="@Url.Content(Model.NguoiDung.AnhDaiDien)" width="120" />
+                }
+                else
+                {
+                    <i>Chưa có ảnh</i>
+                }
+            </td>
+        </tr>
+    </table>
+}
+else
+{
+    <p><strong>Không có thông tin người dùng cho tài khoản này.</strong></p>
+}
+
+<p>
+    @Html.ActionLink("Quay lại danh sách", "QuanLyTaiKhoan")
+</p>

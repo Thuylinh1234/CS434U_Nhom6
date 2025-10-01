@@ -1,0 +1,50 @@
+﻿@model Nha_Tro.Models.NguoiDung
+@{
+    ViewBag.Title = "Thông Tin Cá Nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center">👤 Thông Tin Cá Nhân</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success text-center">@TempData["Success"]</div>
+}
+
+@using (Html.BeginForm("TaiKhoanCaNhan", "TaiKhoan", FormMethod.Post))
+
+{
+    @Html.HiddenFor(m => m.IdTaiKhoan)
+
+    <div class="form-group">
+        <label>Họ tên</label>
+        @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Số điện thoại</label>
+        @Html.TextBoxFor(m => m.SDT, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Giới tính</label>
+        @Html.DropDownListFor(m => m.GioiTinh, new SelectList(new[] { "Nam", "Nữ", "Khác" }, Model.GioiTinh), "--Chọn--", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Ngày sinh</label>
+        @Html.TextBoxFor(m => m.NgaySinh, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="form-group">
+        <label>Địa chỉ</label>
+        @Html.TextBoxFor(m => m.DiaChi, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>CCCD</label>
+        @Html.TextBoxFor(m => m.CCCD, new { @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Lưu Thay Đổi</button>
+}

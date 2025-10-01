@@ -1,0 +1,170 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Đăng nhập";
+}
+<style>
+    body {
+        background-color: #f4f4f4;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .login-container {
+        max-width: 420px;
+        margin: 60px auto;
+        padding: 35px;
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: #333;
+        }
+
+    .tab-group {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+
+        .tab-group .tab {
+            width: 50%;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            color: #888;
+        }
+
+            .tab-group .tab.active {
+                color: #000;
+                border-color: #000;
+            }
+
+    .form-control {
+        margin-bottom: 15px;
+        border-radius: 8px;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+    }
+
+    .btn-login {
+        width: 100%;
+        padding: 10px;
+        background-color: #000;
+        color: #fff;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .action-links {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .social-login button {
+        width: 100%;
+        margin-bottom: 12px;
+        border-radius: 8px;
+        font-weight: 500;
+        border: 1px solid #ccc;
+        background-color: #f9f9f9;
+    }
+
+    .social-login i {
+        width: 20px;
+    }
+
+    .text-danger {
+        color: red;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+</style>
+
+<div class="login-container">
+    <h2>Chào mừng bạn đến với phòng trọ</h2>
+
+    <div class="tab-group">
+        <div class="tab active" id="emailTab">ĐỊA CHỈ EMAIL</div>
+        <div class="tab" id="phoneTab">SỐ ĐIỆN THOẠI</div>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="text-danger">@ViewBag.Error</div>
+    }
+
+    @using (Html.BeginForm("Login", "Taikhoan", FormMethod.Post))
+
+    {
+        <div id="emailInput">
+            <input type="email" class="form-control" placeholder="Nhập địa chỉ email" name="Email" />
+        </div>
+        <div id="phoneInput" style="display:none;">
+            <input type="text" class="form-control" placeholder="Nhập số điện thoại" name="Phone" />
+        </div>
+
+        <input type="password" class="form-control" placeholder="Mật khẩu" name="Password" required />
+
+        <div class="action-links">
+            <a href="/Taikhoan/ForgotPassword">Quên mật khẩu?</a>
+            <a href="/Taikhoan/Register">Tạo tài khoản mới</a>
+        </div>
+
+        <button type="submit" class="btn btn-login">Tiếp</button>
+
+        <p class="text-center mt-3">hoặc tiếp tục với</p>
+
+        <div class="social-login">
+            <button type="button" class="btn btn-light" id="btnMobileLogin">
+                <i class="fa fa-mobile"></i> &nbsp; ĐIỆN THOẠI
+            </button>
+            <button type="button" class="btn btn-light" id="btnGoogleLogin">
+                <i class="fa fa-google"></i> &nbsp; GOOGLE
+            </button>
+            <button type="button" class="btn btn-light" id="btnAppleLogin">
+                <i class="fa fa-apple"></i> &nbsp; APPLE
+            </button>
+        </div>
+    }
+</div>
+
+<script>
+    const emailTab = document.getElementById("emailTab");
+    const phoneTab = document.getElementById("phoneTab");
+    const emailInput = document.getElementById("emailInput");
+    const phoneInput = document.getElementById("phoneInput");
+
+    emailTab.addEventListener("click", () => {
+        emailTab.classList.add("active");
+        phoneTab.classList.remove("active");
+        emailInput.style.display = "block";
+        phoneInput.style.display = "none";
+    });
+
+    phoneTab.addEventListener("click", () => {
+        phoneTab.classList.add("active");
+        emailTab.classList.remove("active");
+        emailInput.style.display = "none";
+        phoneInput.style.display = "block";
+    });
+
+    document.getElementById("btnMobileLogin").addEventListener("click", () => phoneTab.click());
+    document.getElementById("btnGoogleLogin").addEventListener("click", () => {
+        alert("Đang đăng nhập bằng Google...");
+        window.location.href = "/Account/LoginWithGoogle";
+    });
+    document.getElementById("btnAppleLogin").addEventListener("click", () => {
+        alert("Đang đăng nhập bằng Apple...");
+        window.location.href = "/Account/LoginWithApple";
+    });
+</script>

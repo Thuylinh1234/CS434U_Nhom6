@@ -1,0 +1,68 @@
+﻿@model List<Nha_Tro.Models.BaiDang>
+@using System.Linq
+
+@{
+    ViewBag.Title = "Quản lý bài đăng";
+    Layout = "~/Views/Shared/_LayoutChuNha.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">📋 Quản lý bài đăng</h2>
+
+    <div class="d-flex justify-content-end mb-3">
+        <a href="@Url.Action("ThemBaiDang", "ChuNha")" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i> Thêm bài đăng
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle shadow-sm rounded">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>STT</th>
+                    <th>Tiêu đề</th>
+                    <th>Phòng trọ</th>
+                    <th>Ngày tạo</th>
+                    <th>Nội dung</th> <!-- ✅ Mới thêm -->
+                    <th>Trạng thái</th>
+                    <th>Lượt xem</th>
+                    <th>Lượt thích</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    int stt = 1;
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center">@stt++</td>
+                            <td>@item.TieuDe</td>
+                            <td>@(item.PhongTro != null ? item.PhongTro.TenNhaTro : "Không xác định")</td>
+                            <td>@(item.NgayTao.HasValue ? item.NgayTao.Value.ToString("dd/MM/yyyy") : "")</td>
+                            <td>@(item.NoiDung.Length > 100 ? item.NoiDung.Substring(0, 100) + "..." : item.NoiDung)</td> <!-- ✅ Mới thêm -->
+                            <td class="text-center">@item.TrangThai</td>
+                            <td class="text-center">@item.LuotXem</td>
+                            <td class="text-center">@item.LuotThich</td>
+                            <td class="text-center">
+                                <a href="@Url.Action("SuaBaiDang", "ChuNha", new { id = item.IDBaiDang })" class="btn btn-sm btn-warning me-1">
+                                    <i class="bi bi-pencil-square"></i> Sửa
+                                </a>
+                                <a href="@Url.Action("XoaBaiDang", "ChuNha", new { id = item.IDBaiDang })" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa bài đăng này?')">
+                                    <i class="bi bi-trash"></i> Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted">Không có bài đăng nào.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

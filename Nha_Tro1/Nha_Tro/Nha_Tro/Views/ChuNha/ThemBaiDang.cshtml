@@ -1,0 +1,43 @@
+﻿@model Nha_Tro.Models.BaiDang
+@{
+    ViewBag.Title = "Thêm Bài Đăng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4><i class="fas fa-plus-circle"></i> Thêm Bài Đăng</h4>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("ThemBaiDang", "ChuNha", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label">Phòng Trọ</label>
+                    @Html.DropDownListFor(m => m.IDPhongTro, (SelectList)ViewBag.PhongTroList, "-- Chọn phòng trọ --", new { @class = "form-select" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tiêu Đề</label>
+                    @Html.TextBoxFor(m => m.TieuDe, new { @class = "form-control", placeholder = "Nhập tiêu đề" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nội Dung</label>
+                    @Html.TextAreaFor(m => m.NoiDung, new { @class = "form-control", rows = 5, placeholder = "Nhập nội dung bài đăng" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Ngày Hết Hạn</label>
+                    @Html.TextBoxFor(m => m.NgayHetHan, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control" })
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-plus"></i> Thêm Bài Đăng
+                </button>
+            }
+        </div>
+    </div>
+</div>

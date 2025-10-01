@@ -1,0 +1,112 @@
+﻿@model List<Nha_Tro.Models.PhongTro>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Danh Sách Phòng";
+}
+
+<style>
+    .content {
+        margin-left: 220px;
+        padding: 30px;
+        background-color: #fdfcfb;
+        min-height: 100vh;
+    }
+
+    .section-title {
+        font-size: 26px;
+        font-weight: bold;
+        color: #3e3e3e;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .room-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        justify-content: center;
+    }
+
+    .room-card {
+        width: 300px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .room-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .room-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+    .room-info {
+        padding: 15px 20px;
+    }
+
+        .room-info strong {
+            font-size: 18px;
+            color: #5a4b3f;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+    .price {
+        color: #d35400;
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .btn-view {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #6c5f4d;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-view:hover {
+            background-color: #5c5143;
+        }
+
+    .btn-cart {
+        background-color: #2980b9;
+    }
+
+        .btn-cart:hover {
+            background-color: #21618c;
+        }
+</style>
+
+<div class="content">
+    <div class="section-title">DANH SÁCH PHÒNG</div>
+
+    <div class="room-list">
+        @foreach (var phong in Model)
+        {
+            var firstImage = phong.HinhAnhPhongTros.FirstOrDefault();
+            string imageUrl = firstImage != null ? firstImage.UrlHinhAnh : Url.Content("~/images/no-image.jpg");
+
+            <div class="room-card">
+                <img src="@imageUrl" alt="Phòng trọ" />
+                <div class="room-info">
+                    <strong>@phong.TenNhaTro</strong>
+                    <div class="price">@phong.Gia.ToString("N0") ₫ / THÁNG</div>
+                    <a href="/PhongTro/Details/@phong.IdPhongTro" class="btn-view" style="margin-right: 8px;">XEM PHÒNG</a>
+                    <a href="/GioHang/Them/@phong.IdPhongTro" class="btn btn-warning">➕ Thêm vào giỏ</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

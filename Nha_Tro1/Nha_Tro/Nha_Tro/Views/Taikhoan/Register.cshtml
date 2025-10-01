@@ -1,0 +1,31 @@
+﻿@{
+    ViewBag.Title = "Đăng ký tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Đăng ký tài khoản</h2>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+@using (Html.BeginForm("Register", "Taikhoan", FormMethod.Post))
+{
+    <label>Họ tên:</label>
+    <input type="text" name="FullName" class="form-control" required />
+
+    <label>Email:</label>
+    <input type="email" name="Email" class="form-control" required />
+
+    <label>Số điện thoại:</label>
+    <input type="text" name="Phone" class="form-control" required />
+
+    <label>Mật khẩu:</label>
+    <input type="password" name="Password" class="form-control" required />
+
+    <label>Xác nhận mật khẩu:</label>
+    <input type="password" name="ConfirmPassword" class="form-control" required />
+
+    <br />
+    <button type="submit" class="btn btn-primary">Đăng ký</button>
+}

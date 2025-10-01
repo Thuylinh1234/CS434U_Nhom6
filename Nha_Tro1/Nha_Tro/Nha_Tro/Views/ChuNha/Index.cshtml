@@ -1,0 +1,44 @@
+﻿@{
+    ViewBag.Title = "Trang Chủ Chủ Trọ";
+    Layout = "~/Views/Shared/_LayoutChuNha.cshtml";
+}
+
+<div class="text-center">
+    <h2 class="mt-4 mb-3 text-primary">
+        <i class="fa-solid fa-building-circle-check"></i> Chào mừng Chủ trọ!
+    </h2>
+    <p class="lead mb-4">Chọn chức năng từ menu bên trái để bắt đầu quản lý hệ thống phòng trọ.</p>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <i class="fa-solid fa-house-circle-check fa-2x text-success mb-2"></i>
+                <h5 class="card-title">Quản lý Phòng</h5>
+                <p class="card-text">Xem và cập nhật thông tin phòng đang cho thuê.</p>
+                <a href="@Url.Action("QuanLyPhong", "ChuNha")" class="btn btn-info">Xem phòng</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <i class="fa-solid fa-clipboard-list fa-2x text-info mb-2"></i>
+                <h5 class="card-title">Quản lý Bài đăng</h5>
+                <p class="card-text">Tạo bài đăng mới và theo dõi trạng thái bài viết.</p>
+                <a href="@Url.Action("QuanLyBaiDang", "ChuNha")" class="btn btn-info">Xem bài đăng</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <i class="fa-solid fa-user-cog fa-2x text-warning mb-2"></i>
+                <h5 class="card-title">Tài khoản</h5>
+                <p class="card-text">Cập nhật thông tin cá nhân và mật khẩu đăng nhập.</p>
+                <a href="@Url.Action("TaiKhoanCaNhan", "TaiKhoan")" class="btn btn-info">Quản lý tài khoản</a>
+            </div>
+        </div>
+    </div>
+</div>

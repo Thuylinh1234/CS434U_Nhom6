@@ -1,0 +1,50 @@
+﻿@model Nha_Tro.Models.PhongTro
+@{
+    ViewBag.Title = "Sửa phòng trọ";
+    Layout = "~/Views/Shared/_LayoutChuNha.cshtml";
+}
+
+<h2 class="mb-4">Sửa thông tin phòng trọ</h2>
+
+@using (Html.BeginForm("SuaPhong", "ChuNha", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.IdPhongTro)
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.TenNhaTro)
+        @Html.TextBoxFor(m => m.TenNhaTro, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.DiaChiDayDu)
+        @Html.TextBoxFor(m => m.DiaChiDayDu, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Gia)
+        @Html.TextBoxFor(m => m.Gia, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.DienTich)
+        @Html.TextBoxFor(m => m.DienTich, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Trạng thái")
+        @Html.DropDownListFor(m => m.TrangThai, new SelectList(new[] {
+            new { Value = 0, Text = "Chưa cho thuê" },
+            new { Value = 1, Text = "Đang cho thuê" }
+        }, "Value", "Text", Model.TrangThai), "Chọn trạng thái", new { @class = "form-control" })
+    </div>
+
+
+    <div class="form-group">
+        <label>Ảnh đại diện mới (nếu muốn thay):</label>
+        <input type="file" name="fileAnh" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Cập nhật</button>
+    <a href="@Url.Action("QuanLyPhong", "ChuNha")" class="btn btn-secondary mt-3">Hủy</a>
+}

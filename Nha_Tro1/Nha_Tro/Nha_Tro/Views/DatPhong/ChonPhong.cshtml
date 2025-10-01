@@ -1,0 +1,33 @@
+﻿@model List<Nha_Tro.Models.PhongTro>
+@{
+    Layout = "~/Views/Shared/Layout_Sidebar.cshtml";
+    ViewBag.Title = "Chọn phòng để đặt";
+}
+
+<h3 class="text-center mb-4">Chọn phòng để đặt</h3>
+
+<div class="row">
+    @foreach (var phong in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="@Url.Content(phong.AnhDaiDien ?? "~/images/no-image.png")"
+                     class="card-img-top"
+                     style="height:200px; object-fit:cover;" />
+                <div class="card-body">
+                    <h5 class="card-title">@phong.TenNhaTro</h5>
+                    <p class="card-text">Giá: @phong.Gia.ToString("N0") ₫</p>
+                    @if (Session["User"] != null)
+                    {
+                        <a href="@Url.Action("Dat", "DatPhong", new { idPhong = phong.IdPhongTro })" class="btn btn-primary">Đặt phòng</a>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "TaiKhoan")" class="btn btn-warning">Đăng nhập để đặt phòng</a>
+                    }
+
+                </div>
+            </div>
+        </div>
+    }
+</div>

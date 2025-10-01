@@ -1,0 +1,33 @@
+﻿@{
+    ViewBag.Title = "Đổi mật khẩu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center">🔐 ĐỔI MẬT KHẨU</h2>
+
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger">@TempData["Loi"]</div>
+}
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-success">@TempData["ThongBao"]</div>
+}
+
+@using (Html.BeginForm("DoiMatKhau", "TaiKhoan", FormMethod.Post))
+{
+    <div class="form-group">
+        <label for="matKhauCu">Mật khẩu cũ:</label>
+        <input type="password" name="matKhauCu" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label for="matKhauMoi">Mật khẩu mới:</label>
+        <input type="password" name="matKhauMoi" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label for="xacNhanMatKhau">Xác nhận mật khẩu mới:</label>
+        <input type="password" name="xacNhanMatKhau" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Đổi mật khẩu</button>
+}

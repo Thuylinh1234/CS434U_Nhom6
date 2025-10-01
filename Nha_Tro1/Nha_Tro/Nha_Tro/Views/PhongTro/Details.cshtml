@@ -1,0 +1,56 @@
+﻿@model Nha_Tro.Models.PhongTro
+@{
+    ViewBag.Title = "Chi tiết phòng trọ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var hinhAnhs = ViewBag.HinhAnhs as List<Nha_Tro.Models.HinhAnhPhongTro>;
+}
+
+@if (Model != null)
+{
+    <h2 style="text-align:center;">Chi tiết phòng trọ</h2>
+
+    <div class="text-center mb-4">
+        @if (hinhAnhs != null && hinhAnhs.Any())
+        {
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;">
+                @foreach (var img in hinhAnhs)
+                {
+                    <img src="@Url.Content(img.UrlHinhAnh)" alt="Ảnh phòng" style="width: 180px; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid #ccc;" />
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">Chưa có hình ảnh cho phòng này.</p>
+        }
+    </div>
+
+    <div class="card" style="padding: 20px; max-width: 600px; margin: auto;">
+        <h4>@Model.TenNhaTro</h4>
+        <p><strong>Giá:</strong> @Model.Gia.ToString("N0") ₫</p>
+        <p><strong>Diện tích:</strong> @Model.DienTich m²</p>
+        <p><strong>Địa chỉ:</strong> @Model.DiaChiDayDu</p>
+        <p><strong>Tỉnh/Thành:</strong> @Model.TinhThanh</p>
+        <p><strong>Quận/Huyện:</strong> @Model.QuanHuyen</p>
+        <p><strong>Mô tả:</strong> @Model.MoTa</p>
+
+        <a href="/Home/Index" class="btn btn-secondary mt-3">Quay lại</a>
+        @if (Session["User"] != null)
+        {
+            <a href="@Url.Action("Dat", "DatPhong", new { idPhong = Model.IdPhongTro })" class="btn btn-success mt-2">📝 Đặt Phòng</a>
+        }
+        else
+        {
+            <a href="@Url.Action("Login", "TaiKhoan")" class="btn btn-warning mt-2">🔒 Đăng nhập để đặt phòng</a>
+        }
+
+
+
+    </div>
+}
+else
+{
+    <div class="alert alert-danger text-center" style="margin-top: 50px;">
+        Không tìm thấy thông tin phòng trọ.
+    </div>
+}

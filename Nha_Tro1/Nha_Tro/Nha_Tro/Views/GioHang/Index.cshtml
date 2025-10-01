@@ -1,0 +1,49 @@
+﻿@model List<Nha_Tro.Models.CartItem>
+@{
+    ViewBag.Title = "Giỏ Hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center">🛒 GIỎ HÀNG</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">Chưa có phòng nào trong giỏ hàng.</div>
+}
+else
+{
+    <form method="post" action="/DatPhong/DatNhieuPhong">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Hình ảnh</th>
+                    <th>Tên nhà trọ</th>
+                    <th>Giá (VNĐ)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="selectedIds" value="@item.IdPhongTro" />
+                        </td>
+                        <td>
+                            <img src="@Url.Content("~/images/" + item.AnhDaiDien)" width="120" />
+                        </td>
+                        <td>@item.TenNhaTro</td>
+                        <td>@item.Gia.ToString("N0") ₫</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-success">
+                📝 ĐẶT PHÒNG ĐÃ CHỌN
+            </button>
+        </div>
+    </form>
+}

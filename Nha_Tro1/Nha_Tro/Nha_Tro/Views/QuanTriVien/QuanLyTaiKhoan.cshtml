@@ -1,0 +1,129 @@
+﻿@model List<Nha_Tro.Models.ViewModels.TaiKhoanChiTietVM>
+
+@{
+    ViewBag.Title = "Quản lý tài khoản";
+    Layout = "~/Views/Shared/_LayoutQuanTriVien.cshtml";
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+
+<h2 class="mb-4 text-primary"><i class="fas fa-users-cog"></i> Quản lý tài khoản</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<!-- FORM 1: Lọc tài khoản -->
+@using (Html.BeginForm("QuanLyTaiKhoan", "QuanTriVien", FormMethod.Get))
+{
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <label>Loại tài khoản:</label>
+            <select name="loaiTaiKhoan" class="form-select shadow-sm">
+                <option value="">-- Tất cả --</option>
+                <option value="QuanTriVien" @(ViewBag.LoaiTaiKhoan == "QuanTriVien" ? "selected" : "")>Quản trị viên</option>
+                <option value="ChuNhaTro" @(ViewBag.LoaiTaiKhoan == "ChuNhaTro" ? "selected" : "")>Chủ nhà trọ</option>
+                <option value="ThanhVien" @(ViewBag.LoaiTaiKhoan == "ThanhVien" ? "selected" : "")>Thành viên</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Lọc</button>
+        </div>
+    </div>
+}
+
+<!-- FORM 2: Phân quyền -->
+@using (Html.BeginForm("CapNhatNhieuTaiKhoan", "QuanTriVien", FormMethod.Post))
+
+{
+    @Html.AntiForgeryToken()
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label for="newLoaiTaiKhoan">Phân quyền cho tài khoản đã chọn:</label>
+            <select name="newLoaiTaiKhoan" class="form-select shadow-sm" required>
+                <option value="">-- Chọn loại --</option>
+                <option value="QuanTriVien">Quản trị viên</option>
+                <option value="ChuNhaTro">Chủ nhà trọ</option>
+                <option value="ThanhVien">Thành viên</option>
+            </select>
+
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-success w-100">Cập nhật phân quyền</button>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-light">
+            <tr>
+                <th><input type="checkbox" id="selectAll" /></th>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Loại tài khoản</th>
+                <th>Ngày tạo</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var badgeClass = item.TaiKhoan.TrangThai == "Active" ? "success" :
+                                 item.TaiKhoan.TrangThai == "Inactive" ? "secondary" :
+                                 item.TaiKhoan.TrangThai == "Pending" ? "warning" :
+                                 item.TaiKhoan.TrangThai == "Banned" ? "danger" : "light";
+
+                var loaiHienThi = item.TaiKhoan.LoaiTaiKhoan == "QuanTriVien" ? "Quản trị viên" :
+                                  item.TaiKhoan.LoaiTaiKhoan == "ChuNhaTro" ? "Chủ nhà trọ" :
+                                  item.TaiKhoan.LoaiTaiKhoan == "ThanhVien" ? "Thành viên" :
+                                  item.TaiKhoan.LoaiTaiKhoan;
+
+                <tr>
+                    <td><input type="checkbox" name="selectedIds" value="@item.TaiKhoan.IdTaiKhoan" /></td>
+                    <td>@item.TaiKhoan.IdTaiKhoan</td>
+                    <td>@item.TaiKhoan.Username</td>
+                    <td>@(string.IsNullOrEmpty(item.TaiKhoan?.Email) ? "Chưa cập nhật" : item.TaiKhoan.Email)</td>
+                    <td>@loaiHienThi</td>
+                    <td>@(item.TaiKhoan.NgayTao?.ToString("dd/MM/yyyy"))</td>
+                    <td><span class="badge bg-@badgeClass">@item.TaiKhoan.TrangThai</span></td>
+                    <td>
+                        <div class="d-flex justify-content-center gap-2">
+                            @Html.ActionLink("Chi tiết", "ChiTietTaiKhoan", "QuanTriVien", new { id = item.TaiKhoan.IdTaiKhoan }, new { @class = "btn btn-sm btn-outline-primary" })
+
+                            @if (item.TaiKhoan.TrangThai == "Inactive")
+                            {
+                                @Html.ActionLink("Kích hoạt", "KichHoat", "QuanTriVien", new { id = item.TaiKhoan.IdTaiKhoan }, new { @class = "btn btn-sm btn-outline-success", onclick = "return confirm('Bạn có chắc muốn kích hoạt tài khoản này không?');" })
+                            }
+                            else
+                            {
+                                @Html.ActionLink("Vô hiệu hóa", "VoHieuHoa", "QuanTriVien", new { id = item.TaiKhoan.IdTaiKhoan }, new { @class = "btn btn-sm btn-outline-danger", onclick = "return confirm('Bạn có chắc muốn vô hiệu hóa tài khoản này không?');" })
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    <script>
+        document.getElementById("selectAll").addEventListener("change", function () {
+            const checkboxes = document.querySelectorAll("input[name='selectedIds']");
+            checkboxes.forEach(cb => cb.checked = this.checked);
+        });
+    </script>
+}

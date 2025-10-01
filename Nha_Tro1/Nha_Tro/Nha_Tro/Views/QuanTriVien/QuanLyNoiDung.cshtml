@@ -1,0 +1,102 @@
+﻿@model List<Nha_Tro.Models.ViewModels.BaiDangChiTietVM>
+@{
+    Layout = "~/Views/Shared/_LayoutQuanTriVien.cshtml";
+    ViewBag.Title = "Quản lý nội dung";
+    var baiDang = ViewBag.BaiDangChon as Nha_Tro.Models.ViewModels.BaiDangChiTietVM;
+}
+
+
+<div class="row">
+    <div class="col-md-4">
+        @if (baiDang != null)
+        {
+            <div class="card mb-3 shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <strong>@baiDang.TieuDe</strong>
+                </div>
+                <div class="card-body">
+                    <p><strong>Phòng trọ:</strong> @baiDang.TenPhongTro</p>
+                    <p><strong>Người đăng:</strong> @baiDang.TenNguoiDang</p>
+                    <p><strong>Ngày đăng:</strong> @baiDang.NgayDang.ToString("dd/MM/yyyy")</p>
+
+                    @if (!string.IsNullOrEmpty(baiDang.AnhPhongTro))
+                    {
+                        <div class="mb-3 text-center">
+                            <img src="@Url.Content(baiDang.AnhPhongTro)" alt="Ảnh phòng trọ" class="img-fluid rounded shadow" style="max-height: 200px;" />
+                        </div>
+                    }
+
+                    <p><strong>Nội dung:</strong> @Html.Raw(baiDang.NoiDung)</p>
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+                    <div>
+                        @if (baiDang.TrangThai == "Blocked")
+                        {
+                            using (Html.BeginForm("HienBaiDang", "QuanTriVien", FormMethod.Post))
+                            {
+                                @Html.Hidden("id", baiDang.IdBaiDang)
+                                <button type="submit" class="btn btn-success btn-sm">Hiện lại</button>
+                            }
+                        }
+                        else
+                        {
+                            using (Html.BeginForm("AnBaiDang", "QuanTriVien", FormMethod.Post))
+                            {
+                                @Html.Hidden("id", baiDang.IdBaiDang)
+                                <button type="submit" class="btn btn-warning btn-sm">Ẩn</button>
+                            }
+                        }
+                    </div>
+
+                    <div>
+
+                        @Html.Hidden("id", baiDang.IdBaiDang)
+                        <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Bạn có chắc chắn muốn xóa bài đăng này không?');">
+                            Xóa
+                        </button>
+
+                    </div>
+                </div>
+
+
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">Chọn bài đăng để xem chi tiết.</p>
+        }
+    </div>
+
+    <div class="col-md-8">
+        <h4>Danh sách bài đăng</h4>
+        <table class="table table-bordered table-hover shadow-sm">
+            <thead class="table-light">
+                <tr>
+                    <th>Tiêu đề</th>
+                    <th>Phòng trọ</th>
+                    <th>Người đăng</th>
+                    <th>Ngày đăng</th>
+                    <th>Trạng thái</th>
+                    <th>Xem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.TieuDe</td>
+                        <td>@item.TenPhongTro</td>
+                        <td>@item.TenNguoiDang</td>
+                        <td>@item.NgayDang.ToString("dd/MM/yyyy")</td>
+                        <td>@item.TrangThai</td>
+                        <td>
+                            @Html.ActionLink("Xem", "QuanLyNoiDung", new { id = item.IdBaiDang }, new { @class = "btn btn-sm btn-info" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
